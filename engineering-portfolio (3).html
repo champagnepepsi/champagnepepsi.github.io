@@ -1,0 +1,1292 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Shiloh - Instrumentation & Measurement Engineering Portfolio</title>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;700;900&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary: #0066FF;
+            --secondary: #00D9FF;
+            --dark: #0A0E1A;
+            --dark-elevated: #141824;
+            --dark-surface: #1E2330;
+            --text-primary: #FFFFFF;
+            --text-secondary: #8B92A8;
+            --text-muted: #5A617A;
+            --accent-orange: #FF6B2C;
+            --accent-green: #00FF88;
+            --grid-color: rgba(0, 102, 255, 0.08);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Outfit', sans-serif;
+            background: var(--dark);
+            color: var(--text-primary);
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        /* Technical Grid Background */
+        .bg-pattern {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: 0;
+            background-image: 
+                linear-gradient(var(--grid-color) 1px, transparent 1px),
+                linear-gradient(90deg, var(--grid-color) 1px, transparent 1px);
+            background-size: 30px 30px;
+            opacity: 0.5;
+        }
+
+        .gradient-orb {
+            position: fixed;
+            width: 600px;
+            height: 600px;
+            border-radius: 50%;
+            filter: blur(120px);
+            opacity: 0.15;
+            z-index: 0;
+            animation: float 20s ease-in-out infinite;
+        }
+
+        .orb-1 {
+            top: -200px;
+            right: -200px;
+            background: radial-gradient(circle, var(--primary), transparent);
+        }
+
+        .orb-2 {
+            bottom: -200px;
+            left: -200px;
+            background: radial-gradient(circle, var(--secondary), transparent);
+            animation-delay: -10s;
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translate(0, 0); }
+            33% { transform: translate(50px, -50px); }
+            66% { transform: translate(-50px, 30px); }
+        }
+
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 0 2rem;
+            position: relative;
+            z-index: 1;
+        }
+
+        /* Header */
+        header {
+            padding: 2rem 0;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+            backdrop-filter: blur(10px);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            background: rgba(10, 14, 26, 0.8);
+            animation: slideDown 0.8s ease-out;
+        }
+
+        @keyframes slideDown {
+            from {
+                transform: translateY(-100%);
+                opacity: 0;
+            }
+            to {
+                transform: translateY(0);
+                opacity: 1;
+            }
+        }
+
+        nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-size: 1.5rem;
+            font-weight: 900;
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            letter-spacing: -0.02em;
+        }
+
+        .logo-full {
+            display: block;
+        }
+
+        .logo-short {
+            display: none;
+        }
+
+        @media (max-width: 768px) {
+            .logo-full {
+                display: none;
+            }
+            .logo-short {
+                display: block;
+            }
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 2rem;
+            list-style: none;
+        }
+
+        .nav-links a {
+            color: var(--text-secondary);
+            text-decoration: none;
+            font-weight: 500;
+            transition: color 0.3s;
+            position: relative;
+        }
+
+        .nav-links a::after {
+            content: '';
+            position: absolute;
+            bottom: -5px;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background: linear-gradient(90deg, var(--primary), var(--secondary));
+            transition: width 0.3s;
+        }
+
+        .nav-links a:hover {
+            color: var(--text-primary);
+        }
+
+        .nav-links a:hover::after {
+            width: 100%;
+        }
+
+        /* Hero Section */
+        .hero {
+            padding: 8rem 0 6rem;
+            animation: fadeInUp 1s ease-out;
+        }
+
+        @keyframes fadeInUp {
+            from {
+                transform: translateY(40px);
+                opacity: 0;
+            }
+            to {
+                transform: translateY(0);
+                opacity: 1;
+            }
+        }
+
+        .hero-content {
+            max-width: 800px;
+        }
+
+        .hero-tag {
+            display: inline-block;
+            padding: 0.5rem 1rem;
+            background: rgba(0, 102, 255, 0.1);
+            border: 1px solid rgba(0, 102, 255, 0.3);
+            border-radius: 50px;
+            color: var(--secondary);
+            font-size: 0.9rem;
+            font-weight: 600;
+            margin-bottom: 2rem;
+            animation: fadeIn 1s ease-out 0.2s both;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+
+        h1 {
+            font-size: 4.5rem;
+            font-weight: 900;
+            line-height: 1.1;
+            margin-bottom: 1.5rem;
+            background: linear-gradient(135deg, #FFFFFF 0%, #8B92A8 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            animation: fadeInUp 1s ease-out 0.3s both;
+        }
+
+        .hero-subtitle {
+            font-size: 1.25rem;
+            color: var(--text-secondary);
+            margin-bottom: 3rem;
+            line-height: 1.8;
+            animation: fadeInUp 1s ease-out 0.4s both;
+        }
+
+        .cta-buttons {
+            display: flex;
+            gap: 1rem;
+            animation: fadeInUp 1s ease-out 0.5s both;
+        }
+
+        .btn {
+            padding: 1rem 2rem;
+            border-radius: 12px;
+            text-decoration: none;
+            font-weight: 600;
+            transition: all 0.3s;
+            border: none;
+            cursor: pointer;
+            font-size: 1rem;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .btn-primary {
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            color: white;
+            box-shadow: 0 8px 24px rgba(0, 102, 255, 0.3);
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 12px 32px rgba(0, 102, 255, 0.4);
+        }
+
+        .btn-secondary {
+            background: var(--dark-elevated);
+            color: var(--text-primary);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .btn-secondary:hover {
+            background: var(--dark-surface);
+            border-color: rgba(255, 255, 255, 0.2);
+        }
+
+        /* Stats */
+        .stats {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 2rem;
+            margin-top: 5rem;
+            animation: fadeInUp 1s ease-out 0.6s both;
+        }
+
+        .stat-card {
+            background: var(--dark-elevated);
+            border: 1px solid rgba(255, 255, 255, 0.05);
+            border-radius: 16px;
+            padding: 2rem;
+            text-align: center;
+            transition: all 0.3s;
+        }
+
+        .stat-card:hover {
+            border-color: var(--primary);
+            transform: translateY(-5px);
+        }
+
+        .stat-number {
+            font-size: 2.5rem;
+            font-weight: 900;
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            margin-bottom: 0.5rem;
+        }
+
+        .stat-label {
+            color: var(--text-secondary);
+            font-size: 0.9rem;
+        }
+
+        /* Section Styles */
+        section {
+            padding: 6rem 0;
+        }
+
+        .section-header {
+            text-align: center;
+            margin-bottom: 4rem;
+        }
+
+        .section-tag {
+            display: inline-block;
+            padding: 0.5rem 1rem;
+            background: rgba(0, 217, 255, 0.1);
+            border: 1px solid rgba(0, 217, 255, 0.3);
+            border-radius: 50px;
+            color: var(--secondary);
+            font-size: 0.85rem;
+            font-weight: 600;
+            margin-bottom: 1rem;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+        }
+
+        h2 {
+            font-size: 3rem;
+            font-weight: 900;
+            margin-bottom: 1rem;
+        }
+
+        .section-description {
+            color: var(--text-secondary);
+            font-size: 1.1rem;
+            max-width: 600px;
+            margin: 0 auto;
+        }
+
+        /* Projects Grid */
+        .projects-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(400px, 1fr));
+            gap: 2rem;
+        }
+
+        .project-card {
+            background: var(--dark-elevated);
+            border: 1px solid rgba(255, 255, 255, 0.05);
+            border-radius: 20px;
+            overflow: hidden;
+            transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+            cursor: pointer;
+            position: relative;
+        }
+
+        .project-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 4px;
+            background: linear-gradient(90deg, var(--primary), var(--secondary));
+            transform: scaleX(0);
+            transform-origin: left;
+            transition: transform 0.4s;
+        }
+
+        .project-card:hover::before {
+            transform: scaleX(1);
+        }
+
+        .project-card:hover {
+            transform: translateY(-8px);
+            border-color: rgba(0, 102, 255, 0.3);
+            box-shadow: 0 20px 60px rgba(0, 102, 255, 0.15);
+        }
+
+        .project-header {
+            padding: 2rem;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+        }
+
+        .project-icon {
+            width: 60px;
+            height: 60px;
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.8rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .project-title {
+            font-size: 1.5rem;
+            font-weight: 700;
+            margin-bottom: 0.5rem;
+        }
+
+        .project-subtitle {
+            color: var(--text-secondary);
+            font-size: 0.95rem;
+        }
+
+        .project-body {
+            padding: 2rem;
+        }
+
+        .project-description {
+            color: var(--text-secondary);
+            margin-bottom: 1.5rem;
+            line-height: 1.7;
+        }
+
+        .tech-tags {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.5rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .tech-tag {
+            padding: 0.4rem 0.8rem;
+            background: rgba(0, 217, 255, 0.1);
+            border: 1px solid rgba(0, 217, 255, 0.2);
+            border-radius: 6px;
+            font-size: 0.8rem;
+            font-family: 'JetBrains Mono', monospace;
+            color: var(--secondary);
+        }
+
+        .project-metrics {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 1rem;
+            padding-top: 1.5rem;
+            border-top: 1px solid rgba(255, 255, 255, 0.05);
+        }
+
+        .metric {
+            text-align: center;
+        }
+
+        .metric-value {
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: var(--primary);
+            display: block;
+        }
+
+        .metric-label {
+            font-size: 0.8rem;
+            color: var(--text-muted);
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+        }
+
+        /* Skills Section */
+        .skills-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+        }
+
+        .skill-category {
+            background: var(--dark-elevated);
+            border: 1px solid rgba(255, 255, 255, 0.05);
+            border-radius: 16px;
+            padding: 2rem;
+            transition: all 0.3s;
+        }
+
+        .skill-category:hover {
+            border-color: var(--primary);
+            transform: translateY(-5px);
+        }
+
+        .skill-category h3 {
+            font-size: 1.3rem;
+            margin-bottom: 1.5rem;
+            display: flex;
+            align-items: center;
+            gap: 0.8rem;
+        }
+
+        .skill-icon {
+            font-size: 1.5rem;
+        }
+
+        .skill-list {
+            list-style: none;
+        }
+
+        .skill-list li {
+            padding: 0.8rem 0;
+            color: var(--text-secondary);
+            border-bottom: 1px solid rgba(255, 255, 255, 0.03);
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .skill-list li:last-child {
+            border-bottom: none;
+        }
+
+        .skill-list li::before {
+            content: '▹';
+            color: var(--primary);
+            font-weight: bold;
+        }
+
+        /* Contact Section */
+        .contact-section {
+            background: var(--dark-elevated);
+            border-radius: 24px;
+            padding: 4rem;
+            text-align: center;
+            border: 1px solid rgba(255, 255, 255, 0.05);
+        }
+
+        .contact-section h2 {
+            margin-bottom: 1rem;
+        }
+
+        .contact-description {
+            color: var(--text-secondary);
+            font-size: 1.1rem;
+            margin-bottom: 2rem;
+        }
+
+        .contact-links {
+            display: flex;
+            justify-content: center;
+            gap: 1rem;
+            flex-wrap: wrap;
+        }
+
+        /* About & Experience Section */
+        .about-content {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .about-intro {
+            background: var(--dark-elevated);
+            border: 1px solid rgba(255, 255, 255, 0.05);
+            border-radius: 16px;
+            padding: 2.5rem;
+            margin-bottom: 3rem;
+            text-align: center;
+        }
+
+        .about-lead {
+            font-size: 1.2rem;
+            line-height: 1.8;
+            color: var(--text-secondary);
+            margin: 0;
+        }
+
+        .about-lead strong {
+            color: var(--primary);
+            font-weight: 600;
+        }
+
+        .experience-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+            margin-bottom: 3rem;
+        }
+
+        .experience-card {
+            background: var(--dark-elevated);
+            border: 1px solid rgba(255, 255, 255, 0.05);
+            border-radius: 16px;
+            padding: 2rem;
+            transition: all 0.3s;
+        }
+
+        .experience-card:hover {
+            transform: translateY(-5px);
+            border-color: var(--primary);
+            box-shadow: 0 10px 30px rgba(0, 102, 255, 0.2);
+        }
+
+        .experience-icon {
+            font-size: 3rem;
+            margin-bottom: 1rem;
+        }
+
+        .experience-card h3 {
+            font-size: 1.4rem;
+            margin-bottom: 0.5rem;
+            color: white;
+        }
+
+        .experience-company {
+            color: var(--primary);
+            font-weight: 600;
+            font-size: 0.95rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .experience-list {
+            list-style: none;
+            padding: 0;
+            margin: 0;
+        }
+
+        .experience-list li {
+            color: var(--text-secondary);
+            line-height: 1.7;
+            margin-bottom: 0.75rem;
+            padding-left: 1.5rem;
+            position: relative;
+        }
+
+        .experience-list li::before {
+            content: "▹";
+            position: absolute;
+            left: 0;
+            color: var(--primary);
+            font-weight: bold;
+        }
+
+        .experience-list strong {
+            color: white;
+        }
+
+        .about-conclusion {
+            background: linear-gradient(135deg, rgba(0, 102, 255, 0.1), rgba(0, 204, 255, 0.1));
+            border: 1px solid rgba(0, 102, 255, 0.2);
+            border-radius: 16px;
+            padding: 2.5rem;
+            text-align: center;
+        }
+
+        .about-conclusion p {
+            font-size: 1.1rem;
+            line-height: 1.8;
+            color: var(--text-secondary);
+            margin: 0;
+        }
+
+        /* Footer */
+        footer {
+            padding: 3rem 0;
+            text-align: center;
+            border-top: 1px solid rgba(255, 255, 255, 0.05);
+            color: var(--text-muted);
+            margin-top: 6rem;
+        }
+
+        /* Scroll Reveal Animation */
+        .reveal {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: all 0.8s ease-out;
+        }
+
+        .reveal.active {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            h1 {
+                font-size: 2.5rem;
+            }
+
+            .hero-subtitle {
+                font-size: 1rem;
+            }
+
+            .projects-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .cta-buttons {
+                flex-direction: column;
+            }
+
+            nav {
+                flex-direction: column;
+                gap: 1rem;
+            }
+
+            .nav-links {
+                flex-wrap: wrap;
+                justify-content: center;
+            }
+
+            .contact-section {
+                padding: 2rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="bg-pattern"></div>
+    <div class="gradient-orb orb-1"></div>
+    <div class="gradient-orb orb-2"></div>
+
+    <header>
+        <nav class="container">
+            <div class="logo">
+                <span class="logo-full">SHILOH CASARELLA</span>
+                <span class="logo-short">SC</span>
+            </div>
+            <ul class="nav-links">
+                <li><a href="#projects">Projects</a></li>
+                <li><a href="#about">About</a></li>
+                <li><a href="#skills">Skills</a></li>
+                <li><a href="#contact">Contact</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <main>
+        <!-- Hero Section -->
+        <section class="hero">
+            <div class="container">
+                <div class="hero-content">
+                    <span class="hero-tag">📊 Instrumentation & Measurement Engineering</span>
+                    <h1>Precision Engineering Through Data & Measurement</h1>
+                    <p class="hero-subtitle">
+                        Engineering student at Palm Beach State College specializing in instrumentation systems, 
+                        sensor technologies, and precision measurement techniques. Aerospace industry experience at 
+                        Logus Microwave with expertise in RF switches, MUX systems, automated testing with LabVIEW, 
+                        MATLAB circuit simulation, and DoD-compliant test procedures. Turning physical phenomena 
+                        into actionable data through advanced transducers, signal processing, and custom software solutions.
+                    </p>
+                    <div class="cta-buttons">
+                        <a href="#projects" class="btn btn-primary">View Projects →</a>
+                        <a href="#contact" class="btn btn-secondary">Get in Touch</a>
+                    </div>
+                </div>
+
+                <div class="stats">
+                    <div class="stat-card">
+                        <div class="stat-number">7+</div>
+                        <div class="stat-label">Lab Projects Completed</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-number">15+</div>
+                        <div class="stat-label">Instruments Mastered</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-number">100%</div>
+                        <div class="stat-label">Commitment to Precision</div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Projects Section -->
+        <section id="projects">
+            <div class="container">
+                <div class="section-header reveal">
+                    <span class="section-tag">Portfolio</span>
+                    <h2>Engineering Projects</h2>
+                    <p class="section-description">
+                        Hands-on laboratory work in instrumentation and measurement, 
+                        showcasing expertise in transducer systems, signal conditioning, and data analysis.
+                    </p>
+                </div>
+
+                <div class="projects-grid">
+                    <!-- Project 1: Load Cells -->
+                    <div class="project-card reveal">
+                        <div class="project-header">
+                            <div class="project-icon">⚖️</div>
+                            <h3 class="project-title">Force Measurement Using Load Cells</h3>
+                            <p class="project-subtitle">Strain Gauge-Based Force Transduction</p>
+                        </div>
+                        <div class="project-body">
+                            <p class="project-description">
+                                Investigated load cell behavior across weight ranges using strain gauge technology. 
+                                Analyzed static characteristics including zero drift, sensitivity, linearity, and 
+                                repeatability. Demonstrated mechanical-to-electrical signal conversion principles.
+                            </p>
+                            <div class="tech-tags">
+                                <span class="tech-tag">Load Cells</span>
+                                <span class="tech-tag">Strain Gauges</span>
+                                <span class="tech-tag">DMM</span>
+                                <span class="tech-tag">Wheatstone Bridge</span>
+                            </div>
+                            <div class="project-metrics">
+                                <div class="metric">
+                                    <span class="metric-value">25-50 lb</span>
+                                    <span class="metric-label">Capacity Range</span>
+                                </div>
+                                <div class="metric">
+                                    <span class="metric-value">±2%</span>
+                                    <span class="metric-label">Accuracy</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Project 2: Pressure Transducers -->
+                    <div class="project-card reveal">
+                        <div class="project-header">
+                            <div class="project-icon">📈</div>
+                            <h3 class="project-title">Pressure Transducer Analysis</h3>
+                            <p class="project-subtitle">Voltage vs. Current Output Comparison</p>
+                        </div>
+                        <div class="project-body">
+                            <p class="project-description">
+                                Compared voltage and current output pressure transducers across multiple pressure 
+                                ranges (30, 50, 100 PSI). Evaluated transmission characteristics, noise immunity, 
+                                and signal integrity for long-distance applications.
+                            </p>
+                            <div class="tech-tags">
+                                <span class="tech-tag">PX309 Series</span>
+                                <span class="tech-tag">4-20mA</span>
+                                <span class="tech-tag">0-5V Output</span>
+                                <span class="tech-tag">Air Compressor</span>
+                            </div>
+                            <div class="project-metrics">
+                                <div class="metric">
+                                    <span class="metric-value">3</span>
+                                    <span class="metric-label">Pressure Ranges</span>
+                                </div>
+                                <div class="metric">
+                                    <span class="metric-value">1V/20psi</span>
+                                    <span class="metric-label">Sensitivity</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Project 3: Signal Transmitters -->
+                    <div class="project-card reveal">
+                        <div class="project-header">
+                            <div class="project-icon">🌡️</div>
+                            <h3 class="project-title">Temperature Signal Transmitters</h3>
+                            <p class="project-subtitle">Thermocouple & RTD Calibration Systems</p>
+                        </div>
+                        <div class="project-body">
+                            <p class="project-description">
+                                Created detailed instruction manuals for OMEGA TX91A-K9 (thermocouple) and 
+                                TX94 (RTD) transmitters. Performed zero and span calibration using ice point 
+                                and dry block systems. Documented 4-20mA loop configuration procedures.
+                            </p>
+                            <div class="tech-tags">
+                                <span class="tech-tag">Thermocouple</span>
+                                <span class="tech-tag">RTD</span>
+                                <span class="tech-tag">4-20mA Loop</span>
+                                <span class="tech-tag">Calibration</span>
+                            </div>
+                            <div class="project-metrics">
+                                <div class="metric">
+                                    <span class="metric-value">0-150°C</span>
+                                    <span class="metric-label">Temp Range</span>
+                                </div>
+                                <div class="metric">
+                                    <span class="metric-value">7.3mA</span>
+                                    <span class="metric-label">@ 30°C</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Project 4: Filters -->
+                    <div class="project-card reveal">
+                        <div class="project-header">
+                            <div class="project-icon">🎛️</div>
+                            <h3 class="project-title">Signal Processing with Filters</h3>
+                            <p class="project-subtitle">Frequency Domain Analysis Using LabVIEW</p>
+                        </div>
+                        <div class="project-body">
+                            <p class="project-description">
+                                Designed and tested low-pass, high-pass, band-pass, and band-stop filters using 
+                                National Instruments hardware. Generated Bode plots to analyze frequency response, 
+                                cutoff frequencies, and attenuation characteristics.
+                            </p>
+                            <div class="tech-tags">
+                                <span class="tech-tag">LabVIEW</span>
+                                <span class="tech-tag">NI Elvis</span>
+                                <span class="tech-tag">Bode Plots</span>
+                                <span class="tech-tag">RC Circuits</span>
+                            </div>
+                            <div class="project-metrics">
+                                <div class="metric">
+                                    <span class="metric-value">4</span>
+                                    <span class="metric-label">Filter Types</span>
+                                </div>
+                                <div class="metric">
+                                    <span class="metric-value">-3dB</span>
+                                    <span class="metric-label">Cutoff Point</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Project 5: Lissajous Patterns -->
+                    <div class="project-card reveal">
+                        <div class="project-header">
+                            <div class="project-icon">〰️</div>
+                            <h3 class="project-title">Frequency Analysis via Lissajous Patterns</h3>
+                            <p class="project-subtitle">Unknown Signal Characterization Methods</p>
+                        </div>
+                        <div class="project-body">
+                            <p class="project-description">
+                                Determined unknown signal frequencies using Lissajous pattern analysis, frequency 
+                                counters, and period calculation methods. Operated oscilloscopes in XY mode to 
+                                identify frequency ratios and phase relationships.
+                            </p>
+                            <div class="tech-tags">
+                                <span class="tech-tag">Oscilloscope</span>
+                                <span class="tech-tag">XY Mode</span>
+                                <span class="tech-tag">Frequency Counter</span>
+                                <span class="tech-tag">Pattern Recognition</span>
+                            </div>
+                            <div class="project-metrics">
+                                <div class="metric">
+                                    <span class="metric-value">25.41 kHz</span>
+                                    <span class="metric-label">Unknown Signal</span>
+                                </div>
+                                <div class="metric">
+                                    <span class="metric-value">3</span>
+                                    <span class="metric-label">Methods Used</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Project 6: Strain Gauge Installation -->
+                    <div class="project-card reveal">
+                        <div class="project-header">
+                            <div class="project-icon">🔧</div>
+                            <h3 class="project-title">Strain Gauge Installation & Testing</h3>
+                            <p class="project-subtitle">Force Sensing Through Material Deformation</p>
+                        </div>
+                        <div class="project-body">
+                            <p class="project-description">
+                                Bonded strain gauges to metal beams, configured Wheatstone bridge circuits, 
+                                and measured bending stress responses. Analyzed gauge factor relationships 
+                                and characterized sensitivity across weight increments (0-400g).
+                            </p>
+                            <div class="tech-tags">
+                                <span class="tech-tag">Strain Gauge</span>
+                                <span class="tech-tag">Soldering</span>
+                                <span class="tech-tag">Adhesive Bonding</span>
+                                <span class="tech-tag">Signal Conditioning</span>
+                            </div>
+                            <div class="project-metrics">
+                                <div class="metric">
+                                    <span class="metric-value">-0.00757</span>
+                                    <span class="metric-label">mV/gram</span>
+                                </div>
+                                <div class="metric">
+                                    <span class="metric-value">400g</span>
+                                    <span class="metric-label">Max Load</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Project 7: Strain Measurements -->
+                    <div class="project-card reveal">
+                        <div class="project-header">
+                            <div class="project-icon">📊</div>
+                            <h3 class="project-title">Multi-Axis Strain Measurements</h3>
+                            <p class="project-subtitle">Tensile, Torsion, and Bending Analysis</p>
+                        </div>
+                        <div class="project-body">
+                            <p class="project-description">
+                                Operated GUNT strain gauge training system to apply three stress types. 
+                                Recorded and plotted output signals, calculated sensitivity (33.45 mV/N for 
+                                bending), and analyzed static characteristics across force ranges.
+                            </p>
+                            <div class="tech-tags">
+                                <span class="tech-tag">GUNT System</span>
+                                <span class="tech-tag">Tensile Testing</span>
+                                <span class="tech-tag">Torsion</span>
+                                <span class="tech-tag">Bending Analysis</span>
+                            </div>
+                            <div class="project-metrics">
+                                <div class="metric">
+                                    <span class="metric-value">3</span>
+                                    <span class="metric-label">Stress Types</span>
+                                </div>
+                                <div class="metric">
+                                    <span class="metric-value">33.45</span>
+                                    <span class="metric-label">mV/N Sensitivity</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- About & Experience Section -->
+        <section id="about">
+            <div class="container">
+                <div class="section-header reveal">
+                    <span class="section-tag">About Me</span>
+                    <h2>Professional Experience & Background</h2>
+                </div>
+
+                <div class="about-content reveal">
+                    <div class="about-intro">
+                        <p class="about-lead">
+                            Hi, my name is Shiloh and I am in the aerospace industry at <strong>Logus Microwave</strong>, 
+                            where I support the manufacturing and assembly of switches from start to finish. I have a deep 
+                            understanding of the military and space requirements for electronics.
+                        </p>
+                    </div>
+
+                    <div class="experience-grid">
+                        <div class="experience-card">
+                            <div class="experience-icon">🛰️</div>
+                            <h3>Aerospace Testing & Manufacturing</h3>
+                            <p class="experience-company">Logus Microwave | RF Test Lab | DoD Contractor</p>
+                            <ul class="experience-list">
+                                <li>Supported switch manufacturing and assembly from start to finish</li>
+                                <li>Conducted initialization testing of DC and RF parameters</li>
+                                <li>Performed thermal shock testing to emulate extreme space conditions in dynamic environments</li>
+                                <li>Tested storage and operational conditions in static environments</li>
+                                <li>Executed vibration testing for rocket launch simulations</li>
+                                <li>Conducted power testing and final baseline verification</li>
+                                <li>Deep understanding of military and space-grade electronics requirements</li>
+                                <li><strong>RF switch testing and fundamental knowledge</strong></li>
+                                <li><strong>MUX (Multiplexer) systems experience</strong></li>
+                                <li><strong>Created custom testing equipment for RF applications</strong></li>
+                                <li><strong>Humidity chamber operation and maintenance</strong></li>
+                                <li><strong>RF Test Lab operations and procedures</strong></li>
+                                <li>Worked directly under Electrical Engineer in Research and Development department</li>
+                                <li>Department of Defense (DoD) company experience with security protocols</li>
+                            </ul>
+                        </div>
+
+                        <div class="experience-card">
+                            <div class="experience-icon">🎖️</div>
+                            <h3>Military Experience</h3>
+                            <p class="experience-company">United States Marine Corps</p>
+                            <ul class="experience-list">
+                                <li>Supported radio operations and mission-critical objectives</li>
+                                <li>Developed discipline, teamwork, and problem-solving skills</li>
+                                <li>Experience in high-pressure, precision-critical environments</li>
+                            </ul>
+                        </div>
+
+                        <div class="experience-card">
+                            <div class="experience-icon">⚡</div>
+                            <h3>Software & Automation Engineering</h3>
+                            <p class="experience-company">Test Automation | Software Design | Data Analysis</p>
+                            <ul class="experience-list">
+                                <li><strong>LabVIEW:</strong> Extensive experience designing user interfaces and automated testing software</li>
+                                <li><strong>Database editing and interaction:</strong> Created automatic testing setup for comprehensive test execution</li>
+                                <li><strong>User interface design:</strong> Designed custom testing software applications</li>
+                                <li><strong>MATLAB:</strong> Circuit simulation experience, primarily electrical circuit analysis and modeling</li>
+                                <li><strong>Lab-level technical report writing</strong> with professional documentation standards</li>
+                                <li><strong>Data visualization and graph generation</strong> for test results and analysis</li>
+                                <li>Test automation framework development and implementation</li>
+                            </ul>
+                        </div>
+
+                        <div class="experience-card">
+                            <div class="experience-icon">🔌</div>
+                            <h3>Electrical & Power Systems</h3>
+                            <p class="experience-company">Technical Expertise</p>
+                            <ul class="experience-list">
+                                <li>AC/DC systems design and troubleshooting</li>
+                                <li>Signal conditioning and processing</li>
+                                <li>Electrical power systems implementation</li>
+                                <li>Foreman of irrigation design and installation crew</li>
+                            </ul>
+                        </div>
+
+                        <div class="experience-card">
+                            <div class="experience-icon">🎨</div>
+                            <h3>Additional Skills</h3>
+                            <p class="experience-company">Diverse Skill Set</p>
+                            <ul class="experience-list">
+                                <li><strong>Bilingual:</strong> Able to connect and communicate ideas with all employees</li>
+                                <li><strong>Graphic Design:</strong> Visual communication and presentation skills</li>
+                                <li><strong>Video Editing:</strong> Technical documentation and training materials</li>
+                                <li><strong>Leadership:</strong> Crew management and project coordination</li>
+                            </ul>
+                        </div>
+                    </div>
+
+                    <div class="about-conclusion reveal">
+                        <p>
+                            I believe my diverse background—combining aerospace testing, military discipline, electrical 
+                            systems expertise, bilingual communication, and creative skills—makes me a valuable asset 
+                            to any organization seeking a well-rounded engineering professional who can bridge technical 
+                            and operational requirements.
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Skills Section -->
+        <section id="skills">
+            <div class="container">
+                <div class="section-header reveal">
+                    <span class="section-tag">Expertise</span>
+                    <h2>Technical Skills</h2>
+                    <p class="section-description">
+                        Comprehensive knowledge in instrumentation systems, sensor technologies, 
+                        and measurement techniques acquired through intensive laboratory work.
+                    </p>
+                </div>
+
+                <div class="skills-grid">
+                    <div class="skill-category reveal">
+                        <h3><span class="skill-icon">🔬</span> Instrumentation</h3>
+                        <ul class="skill-list">
+                            <li>Load Cells & Strain Gauges</li>
+                            <li>Pressure Transducers</li>
+                            <li>Thermocouples & RTDs</li>
+                            <li>Signal Transmitters</li>
+                            <li>Wheatstone Bridge Circuits</li>
+                        </ul>
+                    </div>
+
+                    <div class="skill-category reveal">
+                        <h3><span class="skill-icon">📡</span> RF & Testing Systems</h3>
+                        <ul class="skill-list">
+                            <li>RF Switches & Fundamentals</li>
+                            <li>MUX (Multiplexer) Systems</li>
+                            <li>DC & RF Parameter Testing</li>
+                            <li>Thermal Shock Testing</li>
+                            <li>Vibration Testing</li>
+                            <li>Environmental Chambers</li>
+                        </ul>
+                    </div>
+
+                    <div class="skill-category reveal">
+                        <h3><span class="skill-icon">💻</span> Software & Programming</h3>
+                        <ul class="skill-list">
+                            <li>LabVIEW (UI Design & Automation)</li>
+                            <li>MATLAB (Circuit Simulation)</li>
+                            <li>Database Editing & Interaction</li>
+                            <li>Test Automation Development</li>
+                            <li>User Interface Design</li>
+                            <li>Data Visualization & Graphing</li>
+                        </ul>
+                    </div>
+
+                    <div class="skill-category reveal">
+                        <h3><span class="skill-icon">🛠️</span> Lab Equipment</h3>
+                        <ul class="skill-list">
+                            <li>Digital Multimeters (DMM)</li>
+                            <li>Oscilloscopes (Keysight)</li>
+                            <li>Function Generators</li>
+                            <li>Frequency Counters</li>
+                            <li>NI Elvis 2 Platform</li>
+                            <li>Humidity Chambers</li>
+                        </ul>
+                    </div>
+
+                    <div class="skill-category reveal">
+                        <h3><span class="skill-icon">⚡</span> Electrical Systems</h3>
+                        <ul class="skill-list">
+                            <li>AC/DC Power Systems</li>
+                            <li>Signal Conditioning</li>
+                            <li>4-20mA Current Loops</li>
+                            <li>Filter Design (LP/HP/BP/BS)</li>
+                            <li>Sensor Calibration</li>
+                            <li>Circuit Simulation</li>
+                        </ul>
+                    </div>
+
+                    <div class="skill-category reveal">
+                        <h3><span class="skill-icon">📝</span> Professional Skills</h3>
+                        <ul class="skill-list">
+                            <li>Lab-Level Report Writing</li>
+                            <li>Technical Documentation</li>
+                            <li>DoD Security Protocols</li>
+                            <li>R&D Project Development</li>
+                            <li>Bilingual Communication</li>
+                            <li>Graphic Design & Video Editing</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Contact Section -->
+        <section id="contact">
+            <div class="container">
+                <div class="contact-section reveal">
+                    <h2>Let's Connect</h2>
+                    <p class="contact-description">
+                        Interested in collaborating on instrumentation projects or discussing 
+                        measurement engineering? I'd love to hear from you.
+                    </p>
+                    <div class="contact-links">
+                        <a href="/cdn-cgi/l/email-protection#443d2b31366a2129252d2804213c25293428216a272b29" class="btn btn-primary">📧 Email Me</a>
+                        <a href="https://www.linkedin.com/in/shiloh-robinson-bb69a21bb/" class="btn btn-secondary" target="_blank">💼 LinkedIn</a>
+                        <a href="https://github.com/shiloh" class="btn btn-secondary" target="_blank">🔗 GitHub</a>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <div class="container">
+            <p>&copy; 2024 Shiloh Casarella | Instrumentation & Measurement Engineering Portfolio</p>
+            <p style="margin-top: 0.5rem; font-size: 0.9rem;">Built with precision and passion for engineering excellence</p>
+        </div>
+    </footer>
+
+    <script data-cfasync="false" src="/cdn-cgi/scripts/5c5dd728/cloudflare-static/email-decode.min.js"></script><script data-cfasync="false" src="/cdn-cgi/scripts/5c5dd728/cloudflare-static/email-decode.min.js"></script><script>
+        // Smooth scrolling for navigation links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({
+                        behavior: 'smooth',
+                        block: 'start'
+                    });
+                }
+            });
+        });
+
+        // Scroll reveal animation
+        const revealElements = document.querySelectorAll('.reveal');
+        
+        const revealOnScroll = () => {
+            const windowHeight = window.innerHeight;
+            revealElements.forEach(element => {
+                const elementTop = element.getBoundingClientRect().top;
+                const revealPoint = 100;
+                
+                if (elementTop < windowHeight - revealPoint) {
+                    element.classList.add('active');
+                }
+            });
+        };
+
+        window.addEventListener('scroll', revealOnScroll);
+        revealOnScroll(); // Initial check
+
+        // Add parallax effect to gradient orbs
+        document.addEventListener('mousemove', (e) => {
+            const orbs = document.querySelectorAll('.gradient-orb');
+            const mouseX = e.clientX / window.innerWidth;
+            const mouseY = e.clientY / window.innerHeight;
+            
+            orbs.forEach((orb, index) => {
+                const speed = (index + 1) * 20;
+                const x = mouseX * speed;
+                const y = mouseY * speed;
+                orb.style.transform = `translate(${x}px, ${y}px)`;
+            });
+        });
+
+        // Project card click interaction
+        document.querySelectorAll('.project-card').forEach(card => {
+            card.addEventListener('click', function() {
+                // Add a pulse animation
+                this.style.transform = 'scale(0.98)';
+                setTimeout(() => {
+                    this.style.transform = '';
+                }, 200);
+            });
+        });
+
+    </script>
+</body>
+</html>
